@@ -693,6 +693,10 @@
             color: var(--primary);
         }
 
+        section[id] {
+            scroll-margin-top: 100px;
+        }
+
         /* Responsive */
         @media (max-width: 868px) {
             .feature-row {
@@ -1045,15 +1049,57 @@
         <p>&copy; 2026 DocMate. All rights reserved.</p>
     </footer>
 
-    <!-- Active Nav Script -->
+    <!-- Active Nav & Scroll-Spy Script -->
     <script>
         const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = Array.from(document.querySelectorAll('section[id]'));
+
+        function setActiveLink(href) {
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === href);
+            });
+        }
+
+        function updateActiveNavOnScroll() {
+            const scrollPos = window.scrollY;
+
+            // Near the very top of the page, highlight Home
+            if (scrollPos < 40) {
+                setActiveLink('#');
+                return;
+            }
+
+            // At the bottom of the page, highlight the last section (Support)
+            if (window.innerHeight + scrollPos >= document.documentElement.scrollHeight - 20) {
+                const lastSection = sections[sections.length - 1];
+                if (lastSection) {
+                    setActiveLink('#' + lastSection.id);
+                    return;
+                }
+            }
+
+            // Otherwise highlight whichever section crosses the upper-middle viewport line
+            const triggerPoint = scrollPos + 180;
+            let currentId = sections[0] ? sections[0].id : '';
+            for (const section of sections) {
+                if (section.offsetTop <= triggerPoint) {
+                    currentId = section.id;
+                }
+            }
+            if (currentId) {
+                setActiveLink('#' + currentId);
+            }
+        }
+
         navLinks.forEach(link => {
             link.addEventListener('click', function() {
-                navLinks.forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
+                setActiveLink(this.getAttribute('href'));
             });
         });
+
+        window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+        window.addEventListener('load', updateActiveNavOnScroll);
+        updateActiveNavOnScroll();
     </script>
 </body>
 </html>
