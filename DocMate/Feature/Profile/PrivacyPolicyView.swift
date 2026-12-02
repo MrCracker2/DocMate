@@ -42,15 +42,16 @@ struct PrivacyPolicyView: View {
                 )
 
                 policySection(
-                    title: "3. Gmail Data",
+                    title: "3. Gmail Data & Limited Use",
                     body: """
                     If you choose to connect Gmail:
 
-                    • We request read-only access to your Gmail messages
-                    • We only scan emails from the last 30 days
-                    • We extract bill-related information (amounts, due dates, merchants)
-                    • We do not read, store, or transmit the full body of your emails
+                    • We request read-only access (gmail.readonly) strictly to detect unpaid bills and invoices
+                    • We scan matching bill emails from the last 45 days locally on your device
+                    • Only extracted bill fields (biller name, amount, due date, category, and message ID) are saved to your private account; full email bodies are not stored on our servers
                     • We cannot send, delete, or modify your Gmail messages
+                    • We never sell your Google data, use it for ads, or use it to train AI/ML models
+                    • DocMate adheres to the Google API Services User Data Policy, including the Limited Use requirements
                     • You can disconnect Gmail at any time from Profile → Email Sync
                     """
                 )

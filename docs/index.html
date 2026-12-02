@@ -944,17 +944,17 @@
                 </ul>
 
                 <div class="compliance-card">
-                    <h4>Google API Limited Use Disclosure</h4>
-                    <p><strong>DocMate's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700;">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong></p>
+                    <h4>Google API Limited Use &amp; AI/ML Disclosure</h4>
+                    <p><strong>DocMate's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700;">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong> The use of raw or derived user data received from Google Workspace APIs will adhere to the Google User Data Policy, including the Limited Use requirements, and is never used to train AI/ML models or transferred to third-party AI services.</p>
                 </div>
 
-                <h3>3. Gmail Data & Access</h3>
+                <h3>3. Gmail Data Access, Transfer &amp; Protection</h3>
                 <p>If you optionally connect Gmail:</p>
                 <ul>
-                    <li><strong>Read-Only Scope:</strong> We request <code>gmail.readonly</code> strictly to detect utility bills and receipts.</li>
-                    <li><strong>No Email Storage:</strong> We do not store, read, or transfer full email bodies to any server.</li>
-                    <li><strong>No Advertising / AI Training:</strong> Your Google data is never used for advertising, nor used to train machine learning models.</li>
-                    <li><strong>Revocable:</strong> Disconnect Gmail anytime via Profile &rarr; Email Sync.</li>
+                    <li><strong>Data Accessed:</strong> With read-only permission (<code>gmail.readonly</code>), DocMate accesses your Gmail address and matching bill/invoice emails from the last 45 days.</li>
+                    <li><strong>On-Device Parsing &amp; No Full Email Storage:</strong> Raw email bodies are parsed locally on your iPhone and are never stored on our servers. Only extracted bill fields (biller name, amount, due date, category, message ID) are synced to your private Supabase record (protected by Row-Level Security).</li>
+                    <li><strong>No Advertising / No AI Training / No Sale:</strong> Your Google data is never sold, used for advertising, or used to train machine learning models.</li>
+                    <li><strong>Data Retention &amp; Revocation:</strong> OAuth tokens stay encrypted in the iOS Keychain and are erased immediately if you disconnect Gmail via Profile &rarr; Email Sync, or delete your account via Profile &rarr; Account Management &rarr; Delete Account.</li>
                 </ul>
 
                 <h3>4. Data Security & Storage</h3>
@@ -1019,7 +1019,7 @@
 
                 <div class="faq-item">
                     <h4>What Gmail data does DocMate access?</h4>
-                    <p>DocMate requests 100% read-only access strictly to detect incoming invoice amounts, merchants, and due dates. We never read, store, or transmit your personal email bodies, and we cannot send or delete emails.</p>
+                    <p>DocMate requests 100% read-only access (<code>gmail.readonly</code>) strictly to scan matching bill and invoice emails locally on your iPhone to extract amounts, billers, and due dates. We never store full email bodies on our servers, never access unrelated personal correspondence, and cannot send or delete emails.</p>
                 </div>
 
                 <div class="faq-item">
